@@ -453,10 +453,8 @@ export default function App() {
   // Seed demo data on first run (when store is empty)
   useEffect(() => {
     if (projects.length === 0) {
-      useAppStore.setState({
-        ...demoSeedData,
-        currentProjectId: 'p1',
-      });
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      useAppStore.setState({ ...(demoSeedData as any), currentProjectId: 'p1' });
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
